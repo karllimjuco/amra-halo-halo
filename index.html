@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMRA | Halo Halo &amp; Mais Con Yelo</title>
+    <meta name="description" content="Experience AMRA Halo Halo and Mais Con Yelo. Layers of finely shaved ice, creamy milk, and tropical toppings.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;500&family=Manrope:wght@400;700&family=Galada&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #ffffff;
+            --accent-color: #ffffff;
+            --muted-color: rgba(255, 255, 255, 0.72);
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --font-main: 'Inter', sans-serif;
+            --font-heading: 'Galada', cursive;
+
+            /* Dynamic Background Variables (Halo Halo Ube Default) */
+            --bg-inner: #7c3aed;
+            --bg-mid: #4c1d95;
+            --bg-outer: #140529;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at center, var(--bg-inner) 0%, var(--bg-mid) 50%, var(--bg-outer) 100%);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            overflow: hidden;
+            height: 100vh;
+            transition: background 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+        body.corn-theme {
+            --bg-inner: #d97706;
+            --bg-mid: #78350f;
+            --bg-outer: #1a0b02;
+        }
+
+        /* 1. Rising Ice & Pearl Bubbles */
+        #bubbles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bubble-orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.15) 60%, rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes floatUpImg {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.45; }
+            90% { opacity: 0.45; }
+            100% {
+                transform: translateY(-110vh) translateX(30px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 2. Header (glass nav) */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 4%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 1.35rem;
+            font-family: var(--font-heading);
+            letter-spacing: 0.02em;
+        }
+
+        .nav {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            padding: 0.4rem;
+            border-radius: 100px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .nav.glass {
+            position: relative;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .nav-item {
+            font-family: 'Manrope', sans-serif;
+            color: var(--muted-color);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #fbcfe8;
+            color: #140529;
+        }
+
+        .contact-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 0.9rem 2rem;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-btn:hover {
+            background: rgba(0, 0, 0, 0.75);
+            transform: translateY(-2px);
+        }
+
+        /* 3. Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4%;
+            padding-top: 5rem;
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            width: 100%;
+            max-width: 100%;
+            padding: 0;
+            height: 100%;
+            position: relative;
+        }
+
+        .main-title,
+        .side-title {
+            font-family: var(--font-heading);
+            font-size: clamp(4.5rem, 9vw, 11rem);
+            line-height: 0.82;
+            font-weight: 400;
+            text-transform: none;
+            white-space: nowrap;
+            color: white;
+            letter-spacing: normal;
+            text-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .outline {
+            color: var(--text-color);
+        }
+
+        /* Left column */
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 5.5rem 0;
+            gap: 2rem;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .hero-left .cta-group {
+            pointer-events: auto;
+        }
+
+        .description {
+            color: var(--muted-color);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            max-width: 390px;
+        }
+
+        .primary-btn {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 0.4rem 0.4rem 0.4rem 1.5rem;
+            border-radius: 100px;
+            font-weight: 700;
+            cursor: pointer;
+            width: fit-content;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .primary-btn:hover {
+            background: rgba(0, 0, 0, 0.75);
+            transform: translateY(-3px);
+        }
+
+        .plus-icon {
+            background: #fbcfe8;
+            color: #140529;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            font-weight: 900;
+            line-height: 1;
+            padding-bottom: 2px;
+        }
+
+        .award-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .award-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .award-text { display: flex; flex-direction: column; }
+        .award-title { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted-color); }
+        .award-subtitle { font-size: 0.85rem; font-weight: 600; }
+
+        /* Center 3D WebGL Canvas */
+        .hero-center {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 20;
+            pointer-events: none;
+            opacity: 0;
+            animation: fadeIn 1.4s ease-out 0.2s forwards;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0%, transparent 65%);
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        #three-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: filter 0.08s linear;
+        }
+
+        /* Right column */
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            text-align: right;
+            height: 100%;
+            padding: 5.5rem 0;
+            z-index: 100;
+            width: 450px;
+            pointer-events: none;
+        }
+
+        .product-carousel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            align-items: flex-end;
+            pointer-events: auto;
+        }
+
+        .carousel-cards { display: flex; gap: 1rem; }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.85rem;
+            padding-top: 4.5rem;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 142px;
+            position: relative;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            text-align: center;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+
+        .card.active {
+            border-color: #fbcfe8;
+            border-width: 1.5px;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .card img {
+            width: 112px;
+            height: 112px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-top: -6.5rem;
+            filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.5));
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+            display: block;
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        .card:hover img {
+            transform: translateY(-20px) rotate(-8deg) scale(1.12) !important;
+        }
+
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            font-size: 0.78rem;
+            width: 100%;
+            word-wrap: break-word;
+        }
+
+        .card-info span:first-child { font-weight: 600; }
+        .card-info span:last-child { color: var(--muted-color); }
+
+        .carousel-nav { display: flex; gap: 0.8rem; }
+
+        .nav-arrow {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, transform 0.2s;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-arrow:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: scale(1.06);
+        }
+
+        .side-title { align-self: flex-end; text-align: right; }
+
+        @media (max-width: 1200px) {
+            .main-title, .side-title { font-size: 4.5rem; }
+            .hero-right { width: auto; }
+            .nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div id="bubbles-container"></div>
+
+    <header class="header">
+        <div class="logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="#fbcfe8" stroke-width="2" />
+                <circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.6" />
+                <path d="M9 14L12 8L15 14M10 12.5H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Amra</span>
+        </div>
+        <nav class="nav glass">
+            <a href="#" class="nav-item active">Home</a>
+            <a href="#" class="nav-item">Toppings</a>
+            <a href="#" class="nav-item">Flavors</a>
+            <a href="#" class="nav-item">Story</a>
+            <a href="#" class="nav-item">Reviews</a>
+        </nav>
+        <button class="contact-btn">Contact Us</button>
+    </header>
+
+    <div class="hero-center">
+        <canvas id="three-canvas"></canvas>
+    </div>
+
+    <main class="hero">
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1 class="main-title" id="hero-main-title">
+                    <span class="outline">Halo</span><br>
+                    Halo
+                </h1>
+                <p class="description" id="hero-desc">
+                    Layers of finely shaved ice, velvety ube halaya, <br>
+                    creamy milk &amp; handpicked tropical toppings — <br>
+                    crafted fresh in every domed cup.
+                </p>
+                <div class="cta-group">
+                    <button class="primary-btn">
+                        Order Now
+                        <span class="plus-icon">+</span>
+                    </button>
+                </div>
+                <div class="award-badge">
+                    <div class="award-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 15L15 18L19 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="award-text">
+                        <span class="award-title">DESSERT AWARDS</span>
+                        <span class="award-subtitle">SIGNATURE HALO-HALO 2025</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="product-carousel">
+                    <div class="carousel-cards">
+                        <div class="card active" data-flavor="halo">
+                            <img src="halo-halo.jpg" alt="AMRA Halo Halo">
+                            <div class="card-info">
+                                <span>Halo Halo</span>
+                                <span>&#8369;149</span>
+                            </div>
+                        </div>
+                        <div class="card" data-flavor="mais">
+                            <img src="mais-con-yelo.jpg" alt="AMRA Mais Con Yelo">
+                            <div class="card-info">
+                                <span>Mais Con Yelo</span>
+                                <span>&#8369;129</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-nav">
+                        <button class="nav-arrow" id="prev-flavor" aria-label="Previous flavor">&#8592;</button>
+                        <button class="nav-arrow" id="next-flavor" aria-label="Next flavor">&#8594;</button>
+                    </div>
+                </div>
+                <h2 class="side-title">
+                    <span class="outline">Refreshingly</span><br>
+                    Creamy
+                </h2>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. THREE.JS 3D SCENE SETUP
+        // ==========================================
+        const canvas = document.getElementById('three-canvas');
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0.15, 9.2);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+
+        // Studio Lighting for glossy cup & toppings
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfff8f0, 1.35);
+        keyLight.position.set(4, 6, 6);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0xfbcfe8, 0.9);
+        rimLight.position.set(-5, 3, -4);
+        scene.add(rimLight);
+
+        const bottomFill = new THREE.DirectionalLight(0xc4b5fd, 0.45);
+        bottomFill.position.set(0, -5, 3);
+        scene.add(bottomFill);
+
+        // ==========================================
+        // 2. PROCEDURAL TEXTURES (AMRA LOGO + ICE)
+        // ==========================================
+        function createAmraLabelTexture() {
+            const c = document.createElement('canvas');
+            c.width = 1024;
+            c.height = 512;
+            const ctx = c.getContext('2d');
+            ctx.clearRect(0, 0, c.width, c.height);
+
+            const cx = c.width / 2;
+            const cy = c.height / 2;
+
+            // Gold gradient
+            const grad = ctx.createLinearGradient(cx - 180, cy - 180, cx + 180, cy + 180);
+            grad.addColorStop(0, '#f6e27a');
+            grad.addColorStop(0.5, '#d4af37');
+            grad.addColorStop(1, '#f3d27a');
+
+            // Double brush-stroke ring
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 138, 0.15, Math.PI * 2 - 0.1);
+            ctx.stroke();
+
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(cx + 4, cy - 3, 146, 0.6, Math.PI * 2 + 0.35);
+            ctx.stroke();
+
+            // AMRA title
+            ctx.fillStyle = grad;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '600 68px Georgia, serif';
+            ctx.fillText('AMRA', cx, cy - 12);
+
+            // HALO HALO subtitle
+            ctx.font = '500 24px "Manrope", sans-serif';
+            ctx.fillText('HALO HALO', cx, cy + 44);
+
+            // Little flourish
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx - 45, cy + 72);
+            ctx.quadraticCurveTo(cx, cy + 82, cx + 45, cy + 72);
+            ctx.stroke();
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.encoding = THREE.sRGBEncoding;
+            return tex;
+        }
+
+        function createShavedIceTexture(colors) {
+            const c = document.createElement('canvas');
+            c.width = 512;
+            c.height = 512;
+            const ctx = c.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, 0, 512);
+            colors.forEach(([stop, col]) => grad.addColorStop(stop, col));
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Crystalline shaved-ice speckles
+            for (let i = 0; i < 4500; i++) {
+                const x = Math.random() * 512;
+                const y = Math.random() * 512;
+                const r = Math.random() * 2.5 + 0.5;
+                ctx.fillStyle = Math.random() > 0.4
+                    ? `rgba(255,255,255,${Math.random() * 0.22})`
+                    : `rgba(0,0,0,${Math.random() * 0.08})`;
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.encoding = THREE.sRGBEncoding;
+            return tex;
+        }
+
+        const amraLabelTex = createAmraLabelTexture();
+
+        const haloBodyTex = createShavedIceTexture([
+            [0.0, '#faf6ee'],   // Creamy milk top
+            [0.24, '#f3ede0'],
+            [0.32, '#6d28d9'],  // Rich Ube layer
+            [0.58, '#5b21b6'],
+            [0.78, '#4c1d95'],
+            [0.83, '#fef3c7'],  // Sweet macapuno / milk band
+            [0.92, '#d97706'],  // Caramel / fruits / jellies
+            [1.0, '#991b1b']    // Red beans / gulaman base
+        ]);
+
+        const maisBodyTex = createShavedIceTexture([
+            [0.0, '#fffdf7'],   // Snow white shaved ice & milk
+            [0.35, '#fef9eb'],
+            [0.55, '#fde68a'],  // Condensed milk & corn swirl
+            [0.75, '#f59e0b'],  // Golden sweet corn layer
+            [0.92, '#b45309'],  // Caramelized syrup & sago
+            [1.0, '#92400e']
+        ]);
+
+        // ==========================================
+        // 3. BUILD 3D DOMED DESSERT CUP
+        // ==========================================
+        const cupPivot = new THREE.Group();
+        cupPivot.rotation.z = -0.18; // Signature angled hero tilt
+        scene.add(cupPivot);
+
+        const cupGroup = new THREE.Group();
+        cupPivot.add(cupGroup);
+
+        // Outer clear plastic cup
+        const cupGeo = new THREE.CylinderGeometry(1.04, 0.72, 2.75, 48, 1, true);
+        const clearPlasticMat = new THREE.MeshPhysicalMaterial({
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.24,
+            roughness: 0.08,
+            metalness: 0.05,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.06,
+            side: THREE.DoubleSide,
+            depthWrite: false
+        });
+        const cupMesh = new THREE.Mesh(cupGeo, clearPlasticMat);
+        cupGroup.add(cupMesh);
+
+        // Cup bottom disc
+        const cupBaseMesh = new THREE.Mesh(
+            new THREE.CircleGeometry(0.72, 48),
+            clearPlasticMat
+        );
+        cupBaseMesh.rotation.x = Math.PI / 2;
+        cupBaseMesh.position.y = -1.375;
+        cupGroup.add(cupBaseMesh);
+
+        // Cup lip rim
+        const rimMesh = new THREE.Mesh(
+            new THREE.TorusGeometry(1.05, 0.042, 16, 48),
+            new THREE.MeshPhysicalMaterial({
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.55,
+                roughness: 0.1,
+                clearcoat: 1.0
+            })
+        );
+        rimMesh.rotation.x = Math.PI / 2;
+        rimMesh.position.y = 1.375;
+        cupGroup.add(rimMesh);
+
+        // Clear dome lid
+        const domeGeo = new THREE.SphereGeometry(1.04, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.48);
+        const domeMesh = new THREE.Mesh(domeGeo, clearPlasticMat);
+        domeMesh.position.y = 1.375;
+        cupGroup.add(domeMesh);
+
+        // Top straw-hole ring on dome
+        const domeHoleRim = new THREE.Mesh(
+            new THREE.TorusGeometry(0.22, 0.02, 12, 32),
+            clearPlasticMat
+        );
+        domeHoleRim.rotation.x = Math.PI / 2;
+        domeHoleRim.position.y = 2.38;
+        cupGroup.add(domeHoleRim);
+
+        // Curved AMRA Gold Label on front of cup
+        const labelGeo = new THREE.CylinderGeometry(0.95, 0.80, 1.35, 36, 1, true, -Math.PI * 0.38, Math.PI * 0.76);
+        const labelMat = new THREE.MeshBasicMaterial({
+            map: amraLabelTex,
+            transparent: true,
+            depthWrite: false,
+            side: THREE.DoubleSide
+        });
+        const labelMesh = new THREE.Mesh(labelGeo, labelMat);
+        labelMesh.position.y = -0.1;
+        cupGroup.add(labelMesh);
+
+        // Inner dessert filling (layered shaved ice)
+        const fillGeo = new THREE.CylinderGeometry(0.99, 0.69, 2.66, 48);
+        const fillMat = new THREE.MeshStandardMaterial({
+            map: haloBodyTex,
+            roughness: 0.65,
+            metalness: 0.05
+        });
+        const fillMesh = new THREE.Mesh(fillGeo, fillMat);
+        fillMesh.position.y = -0.02;
+        cupGroup.add(fillMesh);
+
+        // Top mound under the dome
+        const moundGeo = new THREE.SphereGeometry(0.96, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5);
+        moundGeo.scale(1, 0.45, 1);
+        const moundMat = new THREE.MeshStandardMaterial({
+            color: 0xfbf7ee,
+            roughness: 0.7
+        });
+        const moundMesh = new THREE.Mesh(moundGeo, moundMat);
+        moundMesh.position.y = 1.28;
+        cupGroup.add(moundMesh);
+
+        // Toppings inside the dome (swapped per flavor)
+        const domeToppingsGroup = new THREE.Group();
+        domeToppingsGroup.position.y = 1.55;
+        cupGroup.add(domeToppingsGroup);
+
+        function populateDomeToppings(flavor) {
+            while (domeToppingsGroup.children.length > 0) {
+                domeToppingsGroup.remove(domeToppingsGroup.children[0]);
+            }
+
+            if (flavor === 'halo') {
+                // Pinipig crisps, leche flan cubes, sago pearls
+                const colors = [0xf59e0b, 0xfef3c7, 0xd97706, 0x7c3aed, 0xfde68a];
+                for (let i = 0; i < 28; i++) {
+                    const isCube = i % 3 === 0;
+                    const geo = isCube
+                        ? new THREE.BoxGeometry(0.16, 0.14, 0.16)
+                        : new THREE.SphereGeometry(0.075, 12, 12);
+                    const mat = new THREE.MeshStandardMaterial({
+                        color: colors[i % colors.length],
+                        roughness: 0.35
+                    });
+                    const m = new THREE.Mesh(geo, mat);
+                    const angle = Math.random() * Math.PI * 2;
+                    const radius = Math.random() * 0.48;
+                    m.position.set(
+                        Math.cos(angle) * radius,
+                        Math.random() * 0.35,
+                        Math.sin(angle) * radius
+                    );
+                    m.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+                    domeToppingsGroup.add(m);
+                }
+            } else {
+                // Sweet golden corn kernels + white sago pearls
+                for (let i = 0; i < 32; i++) {
+                    const isCorn = i % 2 === 0;
+                    const geo = isCorn
+                        ? new THREE.SphereGeometry(0.085, 12, 12)
+                        : new THREE.SphereGeometry(0.06, 10, 10);
+                    if (isCorn) geo.scale(1.15, 0.85, 1);
+                    const mat = new THREE.MeshStandardMaterial({
+                        color: isCorn ? 0xfbbf24 : 0xfffbeb,
+                        roughness: isCorn ? 0.3 : 0.2
+                    });
+                    const m = new THREE.Mesh(geo, mat);
+                    const angle = Math.random() * Math.PI * 2;
+                    const radius = Math.random() * 0.48;
+                    m.position.set(
+                        Math.cos(angle) * radius,
+                        Math.random() * 0.34,
+                        Math.sin(angle) * radius
+                    );
+                    domeToppingsGroup.add(m);
+                }
+            }
+        }
+        populateDomeToppings('halo');
+
+        // ==========================================
+        // 4. FLOATING 3D TOPPINGS (PARALLAX + REPULSION)
+        // ==========================================
+        const floatingFG = new THREE.Group();
+        const floatingBG = new THREE.Group();
+        scene.add(floatingBG);
+        scene.add(floatingFG);
+
+        const floatingItems = [];
+
+        function createFloatingToppingMesh(flavor, index) {
+            const group = new THREE.Group();
+            let geo, mat;
+
+            if (flavor === 'halo') {
+                const kind = index % 4;
+                if (kind === 0) {
+                    // Ube halaya cube
+                    geo = new THREE.BoxGeometry(0.32, 0.32, 0.32);
+                    mat = new THREE.MeshStandardMaterial({ color: 0x8b5cf6, roughness: 0.4 });
+                } else if (kind === 1) {
+                    // Translucent Nata de Coco / Jelly cube
+                    geo = new THREE.BoxGeometry(0.26, 0.26, 0.26);
+                    mat = new THREE.MeshPhysicalMaterial({
+                        color: index % 2 === 0 ? 0x34d399 : 0xfb7185,
+                        transparent: true,
+                        opacity: 0.85,
+                        roughness: 0.15,
+                        clearcoat: 1.0
+                    });
+                } else if (kind === 2) {
+                    // Sago pearl
+                    geo = new THREE.SphereGeometry(0.16, 18, 18);
+                    mat = new THREE.MeshPhysicalMaterial({
+                        color: 0xfef3c7,
+                        roughness: 0.2,
+                        clearcoat: 0.9
+                    });
+                } else {
+                    // Shaved Ice Crystal
+                    geo = new THREE.OctahedronGeometry(0.24, 0);
+                    mat = new THREE.MeshPhysicalMaterial({
+                        color: 0xe0f2fe,
+                        transparent: true,
+                        opacity: 0.72,
+                        roughness: 0.08,
+                        clearcoat: 1.0
+                    });
+                }
+            } else {
+                const kind = index % 3;
+                if (kind === 0) {
+                    // Golden Sweet Corn Kernel
+                    geo = new THREE.SphereGeometry(0.22, 16, 16);
+                    geo.scale(1.2, 0.85, 1.0);
+                    mat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.28 });
+                } else if (kind === 1) {
+                    // Creamy Sago Pearl
+                    geo = new THREE.SphereGeometry(0.16, 16, 16);
+                    mat = new THREE.MeshPhysicalMaterial({ color: 0xfffbeb, roughness: 0.2, clearcoat: 0.8 });
+                } else {
+                    // Shaved Ice Crystal
+                    geo = new THREE.OctahedronGeometry(0.24, 0);
+                    mat = new THREE.MeshPhysicalMaterial({
+                        color: 0xfef3c7,
+                        transparent: true,
+                        opacity: 0.75,
+                        roughness: 0.1,
+                        clearcoat: 1.0
+                    });
+                }
+            }
+
+            const mesh = new THREE.Mesh(geo, mat);
+            group.add(mesh);
+            return group;
+        }
+
+        const initialPositions = [
+            // Foreground (closer, larger)
+            { x: -2.2, y: 1.2, z: 1.6, fg: true, scale: 1.25 },
+            { x: -1.4, y: -0.9, z: 1.8, fg: true, scale: 0.85 },
+            { x: 1.9, y: 1.0, z: 1.5, fg: true, scale: 1.3 },
+            { x: 0.6, y: 1.9, z: 1.4, fg: true, scale: 0.95 },
+            { x: -2.6, y: -1.5, z: 1.2, fg: true, scale: 1.05 },
+            { x: 2.5, y: -0.4, z: 1.6, fg: true, scale: 1.15 },
+            // Background (further, smaller)
+            { x: -1.3, y: 1.8, z: -1.5, fg: false, scale: 0.75 },
+            { x: 1.4, y: -0.2, z: -1.8, fg: false, scale: 0.7 },
+            { x: -1.6, y: -1.7, z: -1.4, fg: false, scale: 0.8 },
+            { x: 2.1, y: 1.7, z: -1.6, fg: false, scale: 0.72 }
+        ];
+
+        function buildFloatingToppings(flavor) {
+            while (floatingFG.children.length > 0) floatingFG.remove(floatingFG.children[0]);
+            while (floatingBG.children.length > 0) floatingBG.remove(floatingBG.children[0]);
+            floatingItems.length = 0;
+
+            initialPositions.forEach((cfg, i) => {
+                const item = createFloatingToppingMesh(flavor, i);
+                item.position.set(cfg.x, cfg.y, cfg.z);
+                item.scale.setScalar(cfg.scale);
+                item.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+
+                if (cfg.fg) floatingFG.add(item);
+                else floatingBG.add(item);
+
+                floatingItems.push({
+                    mesh: item,
+                    baseX: cfg.x,
+                    baseY: cfg.y,
+                    baseZ: cfg.z,
+                    baseScale: cfg.scale,
+                    rx: 0,
+                    ry: 0,
+                    angle: Math.random() * Math.PI * 2,
+                    dur: [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10, 7.5][i % 10]
+                });
+            });
+        }
+        buildFloatingToppings('halo');
+
+        // ==========================================
+        // 5. FLAVOR SWITCH CHOREOGRAPHY
+        // ==========================================
+        const cards = document.querySelectorAll('.card');
+        const heroMainTitle = document.getElementById('hero-main-title');
+        const heroDesc = document.getElementById('hero-desc');
+        const awardSubtitle = document.querySelector('.award-subtitle');
+
+        let currentFlavor = 'halo';
+        let isSwitching = false;
+        let switchSpin = 0;
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const flavor = card.dataset.flavor;
+                if (isSwitching || flavor === currentFlavor) return;
+                selectFlavor(flavor);
+            });
+        });
+
+        document.getElementById('prev-flavor').addEventListener('click', () => {
+            if (isSwitching) return;
+            selectFlavor(currentFlavor === 'halo' ? 'mais' : 'halo');
+        });
+
+        document.getElementById('next-flavor').addEventListener('click', () => {
+            if (isSwitching) return;
+            selectFlavor(currentFlavor === 'halo' ? 'mais' : 'halo');
+        });
+
+        function selectFlavor(flavor) {
+            currentFlavor = flavor;
+            cards.forEach(c => c.classList.toggle('active', c.dataset.flavor === flavor));
+            switchFlavor(flavor);
+        }
+
+        function switchFlavor(flavor) {
+            if (isSwitching) return;
+            isSwitching = true;
+
+            const body = document.body;
+
+            // 1. Background Morph
+            const targetColors = flavor === 'mais'
+                ? { inner: '#d97706', mid: '#78350f', outer: '#1a0b02' }
+                : { inner: '#7c3aed', mid: '#4c1d95', outer: '#140529' };
+
+            gsap.to(body, {
+                '--bg-inner': targetColors.inner,
+                '--bg-mid': targetColors.mid,
+                '--bg-outer': targetColors.outer,
+                duration: 1.5,
+                ease: 'power2.inOut'
+            });
+
+            // Update copy subtly
+            if (flavor === 'mais') {
+                heroMainTitle.innerHTML = '<span class="outline">Mais</span><br>Con Yelo';
+                heroDesc.innerHTML = 'Golden sweet corn kernels, velvety shaved ice, <br>rich condensed milk &amp; chewy sago pearls — <br>pure sunshine in a cup.';
+                awardSubtitle.textContent = 'SUMMER FAVORITE 2025';
+            } else {
+                heroMainTitle.innerHTML = '<span class="outline">Halo</span><br>Halo';
+                heroDesc.innerHTML = 'Layers of finely shaved ice, velvety ube halaya, <br>creamy milk &amp; handpicked tropical toppings — <br>crafted fresh in every domed cup.';
+                awardSubtitle.textContent = 'SIGNATURE HALO-HALO 2025';
+            }
+
+            // 2. 3D Cup 720-degree Spin + Motion Blur + Texture Swap at Peak
+            const spinObj = { val: 0, blur: 0 };
+            gsap.to(spinObj, {
+                val: Math.PI * 2,
+                blur: 14,
+                duration: 0.6,
+                ease: 'power2.in',
+                onUpdate: () => {
+                    switchSpin = spinObj.val;
+                    canvas.style.filter = `blur(${spinObj.blur}px)`;
+                },
+                onComplete: () => {
+                    if (flavor === 'mais') {
+                        body.classList.add('corn-theme');
+                        fillMat.map = maisBodyTex;
+                    } else {
+                        body.classList.remove('corn-theme');
+                        fillMat.map = haloBodyTex;
+                    }
+                    fillMat.needsUpdate = true;
+                    populateDomeToppings(flavor);
+
+                    gsap.to(spinObj, {
+                        val: Math.PI * 4,
+                        blur: 0,
+                        duration: 1.5,
+                        ease: 'back.out(0.7)',
+                        onUpdate: () => {
+                            switchSpin = spinObj.val;
+                            canvas.style.filter = `blur(${spinObj.blur}px)`;
+                        },
+                        onComplete: () => {
+                            switchSpin = 0;
+                            canvas.style.filter = 'none';
+                        }
+                    });
+                }
+            });
+
+            // 3. Floating Toppings Implode -> Swap -> Explode
+            let completed = 0;
+            const total = floatingItems.length;
+
+            floatingItems.forEach((item, i) => {
+                const tl = gsap.timeline();
+                tl.to(item.mesh.position, {
+                    x: 0,
+                    y: 0,
+                    z: 0,
+                    duration: 0.5,
+                    ease: 'power2.in'
+                }, 0)
+                .to(item.mesh.scale, {
+                    x: 0.05,
+                    y: 0.05,
+                    z: 0.05,
+                    duration: 0.5,
+                    ease: 'power2.in',
+                    onComplete: () => {
+                        if (i === 0) {
+                            // Swap all 3D topping geometries for the new flavor
+                            floatingItems.forEach((it, idx) => {
+                                const newGroup = createFloatingToppingMesh(flavor, idx);
+                                while (it.mesh.children.length > 0) it.mesh.remove(it.mesh.children[0]);
+                                it.mesh.add(newGroup.children[0]);
+                            });
+                        }
+                    }
+                }, 0)
+                .to({}, { duration: 0.25 })
+                .add(() => {
+                    const nextX = initialPositions[i].x + (Math.random() - 0.5) * 0.9;
+                    const nextY = initialPositions[i].y + (Math.random() - 0.5) * 0.9;
+                    item.baseX = nextX;
+                    item.baseY = nextY;
+                    item.rx = 0;
+                    item.ry = 0;
+
+                    gsap.to(item.mesh.position, {
+                        x: nextX,
+                        y: nextY,
+                        z: item.baseZ,
+                        duration: 0.9,
+                        ease: 'back.out(1.5)'
+                    });
+
+                    gsap.to(item.mesh.scale, {
+                        x: item.baseScale,
+                        y: item.baseScale,
+                        z: item.baseScale,
+                        duration: 0.9,
+                        ease: 'back.out(1.5)',
+                        onComplete: () => {
+                            completed++;
+                            if (completed === total) isSwitching = false;
+                        }
+                    });
+                });
+            });
+        }
+
+        // ==========================================
+        // 6. MOUSE PARALLAX, TILT & FORCE-FIELD REPULSION
+        // ==========================================
+        let mouse = { x: 0, y: 0, px: window.innerWidth / 2, py: window.innerHeight / 2 };
+        let currentMouse = { x: 0, y: 0 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = (e.clientX / window.innerWidth) - 0.5;
+            mouse.y = (e.clientY / window.innerHeight) - 0.5;
+            mouse.px = e.clientX;
+            mouse.py = e.clientY;
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const projVec = new THREE.Vector3();
+
+        function animate() {
+            const time = Date.now() * 0.001;
+
+            currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
+            currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
+
+            // Real-time 3D Cup Cursor Tilt + Float + Switch Spin
+            cupGroup.rotation.y = currentMouse.x * 0.85 + switchSpin;
+            cupGroup.rotation.x = currentMouse.y * 0.35;
+            cupPivot.position.y = Math.sin(time * 1.3) * 0.14;
+
+            // Parallax layers
+            floatingFG.position.set(currentMouse.x * 0.65, -currentMouse.y * 0.65, 0);
+            floatingBG.position.set(-currentMouse.x * 0.35, currentMouse.y * 0.35, 0);
+
+            // Pointer repulsion + float on each 3D topping
+            if (!isSwitching) {
+                floatingItems.forEach((item, i) => {
+                    // Project world position to screen pixels
+                    projVec.copy(item.mesh.position);
+                    item.mesh.parent.localToWorld(projVec);
+                    projVec.project(camera);
+
+                    const screenX = (projVec.x * 0.5 + 0.5) * window.innerWidth;
+                    const screenY = (-projVec.y * 0.5 + 0.5) * window.innerHeight;
+
+                    const diffX = mouse.px - screenX;
+                    const diffY = mouse.py - screenY;
+                    const distance = Math.sqrt(diffX * diffX + diffY * diffY);
+
+                    let targetRx = 0, targetRy = 0, speedMult = 1;
+                    if (distance < 400 && distance > 0.001) {
+                        const force = (400 - distance) / 400;
+                        targetRx = (diffX / distance) * force * -0.9;
+                        targetRy = (diffY / distance) * force * 0.9; // Invert Y for 3D world space
+                        speedMult = 1 + force * 4;
+                    }
+
+                    item.rx += (targetRx - item.rx) * 0.1;
+                    item.ry += (targetRy - item.ry) * 0.1;
+                    item.angle += 0.006 * speedMult;
+
+                    const phase = (time + i * 0.7) * (Math.PI * 2 / item.dur);
+                    const floatY = Math.sin(phase) * 0.16;
+
+                    item.mesh.position.x = item.baseX + item.rx;
+                    item.mesh.position.y = item.baseY + item.ry + floatY;
+                    item.mesh.rotation.y = item.angle;
+                    item.mesh.rotation.x = Math.cos(phase) * 0.35;
+                });
+            }
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // ==========================================
+        // 7. RISING BUBBLES GENERATOR
+        // ==========================================
+        const bubblesContainer = document.getElementById('bubbles-container');
+        function createBubble() {
+            if (!bubblesContainer) return;
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble-orb';
+            const size = (Math.random() * 20 + 10) + 'px';
+            bubble.style.width = size;
+            bubble.style.height = size;
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.bottom = '-50px';
+            bubble.style.opacity = Math.random() * 0.4 + 0.2;
+
+            const duration = Math.random() * 6 + 4;
+            bubble.style.animation = `floatUpImg ${duration}s linear forwards`;
+
+            bubblesContainer.appendChild(bubble);
+            setTimeout(() => bubble.remove(), duration * 1000);
+        }
+        setInterval(createBubble, 400);
+    </script>
+</body>
+</html>
