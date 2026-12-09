@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;500&family=Manrope:wght@400;700&family=Galada&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         :root {
             --bg-color: #0a0a0a;
@@ -22,9 +21,9 @@
             --font-heading: 'Galada', cursive;
 
             /* Dynamic Background Variables (Halo Halo Ube Default) */
-            --bg-inner: #7c3aed;
-            --bg-mid: #4c1d95;
-            --bg-outer: #140529;
+            --bg-inner: #6d28d9;
+            --bg-mid: #3b0764;
+            --bg-outer: #110321;
         }
 
         * {
@@ -34,7 +33,7 @@
         }
 
         body {
-            background: radial-gradient(circle at center, var(--bg-inner) 0%, var(--bg-mid) 50%, var(--bg-outer) 100%);
+            background: radial-gradient(circle at center, var(--bg-inner) 0%, var(--bg-mid) 52%, var(--bg-outer) 100%);
             color: var(--text-color);
             font-family: var(--font-main);
             overflow: hidden;
@@ -49,13 +48,10 @@
             --bg-outer: #1a0b02;
         }
 
-        /* 1. Rising Ice & Pearl Bubbles */
+        /* Rising Ice Mist Bubbles */
         #bubbles-container {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             pointer-events: none;
             z-index: 0;
             overflow: hidden;
@@ -65,25 +61,18 @@
             position: absolute;
             border-radius: 50%;
             pointer-events: none;
-            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.15) 60%, rgba(255, 255, 255, 0.02));
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.3);
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.1) 65%, transparent);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         @keyframes floatUpImg {
-            0% {
-                transform: translateY(0) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            10% { opacity: 0.45; }
-            90% { opacity: 0.45; }
-            100% {
-                transform: translateY(-110vh) translateX(30px) rotate(360deg);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            12% { opacity: 0.35; }
+            88% { opacity: 0.35; }
+            100% { transform: translateY(-110vh) translateX(25px); opacity: 0; }
         }
 
-        /* 2. Header (glass nav) */
+        /* Header (glass nav) */
         .header {
             display: flex;
             justify-content: space-between;
@@ -92,7 +81,7 @@
             position: fixed;
             top: 0;
             width: 100%;
-            z-index: 100;
+            z-index: 120;
         }
 
         .logo {
@@ -102,23 +91,16 @@
             font-weight: 700;
             font-size: 1.35rem;
             font-family: var(--font-heading);
-            letter-spacing: 0.02em;
-        }
-
-        .nav {
-            display: flex;
-            gap: 0.5rem;
-            background: var(--glass-bg);
-            padding: 0.4rem;
-            border-radius: 100px;
-            border: 1px solid var(--glass-border);
         }
 
         .nav.glass {
-            position: relative;
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.4rem;
+            border-radius: 100px;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
         }
@@ -143,7 +125,7 @@
         .contact-btn {
             background: rgba(0, 0, 0, 0.5);
             color: white;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             padding: 0.9rem 2rem;
             border-radius: 100px;
             font-weight: 600;
@@ -158,7 +140,7 @@
             transform: translateY(-2px);
         }
 
-        /* 3. Hero */
+        /* Hero */
         .hero {
             height: 100vh;
             display: flex;
@@ -173,8 +155,6 @@
             justify-content: space-between;
             align-items: stretch;
             width: 100%;
-            max-width: 100%;
-            padding: 0;
             height: 100%;
             position: relative;
         }
@@ -182,18 +162,12 @@
         .main-title,
         .side-title {
             font-family: var(--font-heading);
-            font-size: clamp(4.5rem, 9vw, 11rem);
+            font-size: clamp(4.5rem, 9vw, 10.5rem);
             line-height: 0.82;
             font-weight: 400;
-            text-transform: none;
             white-space: nowrap;
             color: white;
-            letter-spacing: normal;
-            text-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-        }
-
-        .outline {
-            color: var(--text-color);
+            text-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
         }
 
         /* Left column */
@@ -207,9 +181,7 @@
             pointer-events: none;
         }
 
-        .hero-left .cta-group {
-            pointer-events: auto;
-        }
+        .hero-left .cta-group { pointer-events: auto; }
 
         .description {
             color: var(--muted-color);
@@ -224,7 +196,7 @@
             gap: 1.5rem;
             background: rgba(0, 0, 0, 0.5);
             color: white;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             padding: 0.4rem 0.4rem 0.4rem 1.5rem;
             border-radius: 100px;
             font-weight: 700;
@@ -254,14 +226,14 @@
             padding-bottom: 2px;
         }
 
-        .award-badge {
+        .now-open-badge {
             display: flex;
             align-items: center;
             gap: 1rem;
             margin-top: auto;
         }
 
-        .award-icon {
+        .now-open-icon {
             width: 48px;
             height: 48px;
             background: var(--glass-bg);
@@ -273,30 +245,117 @@
             backdrop-filter: blur(10px);
         }
 
-        .award-text { display: flex; flex-direction: column; }
-        .award-title { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted-color); }
-        .award-subtitle { font-size: 0.85rem; font-weight: 600; }
+        .now-open-text { display: flex; flex-direction: column; }
+        .now-open-title { font-size: 0.75rem; letter-spacing: 0.12em; color: #fbcfe8; font-weight: 700; }
+        .now-open-subtitle { font-size: 0.85rem; font-weight: 600; color: var(--muted-color); }
 
-        /* Center 3D WebGL Canvas */
+        /* Center Photo Turntable Stage */
         .hero-center {
             position: fixed;
             inset: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 25;
             pointer-events: none;
             opacity: 0;
-            animation: fadeIn 1.4s ease-out 0.2s forwards;
-            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0%, transparent 65%);
+            transition: opacity 0.8s ease-out;
         }
 
-        @keyframes fadeIn { to { opacity: 1; } }
+        .hero-center.ready {
+            opacity: 1;
+        }
 
-        #three-canvas {
+        .rim-light-halo {
+            position: absolute;
+            width: 440px;
+            height: 620px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 30% 22%, rgba(255, 224, 178, 0.34) 0%, transparent 55%),
+                radial-gradient(ellipse at 55% 50%, rgba(251, 207, 232, 0.28) 0%, rgba(167, 139, 250, 0.14) 48%, transparent 72%);
+            filter: blur(28px);
+            z-index: -1;
+            pointer-events: none;
+            transition: background 1.2s ease;
+        }
+
+        body.corn-theme .rim-light-halo {
+            background:
+                radial-gradient(circle at 30% 22%, rgba(254, 240, 138, 0.36) 0%, transparent 55%),
+                radial-gradient(ellipse at 55% 50%, rgba(251, 191, 36, 0.28) 0%, rgba(217, 119, 6, 0.14) 48%, transparent 72%);
+        }
+
+        .turntable-stage {
+            position: relative;
+            height: min(68vh, 630px);
+            aspect-ratio: 556 / 949;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.5));
+            will-change: transform, filter;
+        }
+
+        .turntable-frame {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
-            display: block;
-            transition: filter 0.08s linear;
+            object-fit: contain;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .mais-cup {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        /* Soft Contact Shadow under the cup */
+        .contact-shadow {
+            width: 240px;
+            height: 36px;
+            margin-top: -10px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 74%);
+            filter: blur(6px);
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        /* Floating Real Ingredients (Foreground + DOF Background) */
+        .ingredients-fg,
+        .ingredients-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            transition: transform 0.1s ease-out;
+        }
+
+        .ingredients-fg { z-index: 110; }
+        .ingredients-bg { z-index: 8; }
+
+        .ingredient {
+            position: absolute;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        .ingredients-fg .ingredient {
+            filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.42));
+        }
+
+        .ingredients-bg .ingredient {
+            filter: blur(2.4px) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
+            opacity: 0.76;
         }
 
         /* Right column */
@@ -335,7 +394,7 @@
             gap: 1rem;
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            width: 142px;
+            width: 146px;
             position: relative;
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
@@ -362,14 +421,13 @@
             margin-top: -6.5rem;
             filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.5));
             border: 2px solid rgba(255, 255, 255, 0.25);
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
             display: block;
-            will-change: transform;
             pointer-events: none;
         }
 
         .card:hover img {
-            transform: translateY(-20px) rotate(-8deg) scale(1.12) !important;
+            transform: translateY(-16px) scale(1.08);
         }
 
         .card-info {
@@ -378,7 +436,6 @@
             gap: 0.2rem;
             font-size: 0.78rem;
             width: 100%;
-            word-wrap: break-word;
         }
 
         .card-info span:first-child { font-weight: 600; }
@@ -412,6 +469,7 @@
             .main-title, .side-title { font-size: 4.5rem; }
             .hero-right { width: auto; }
             .nav { display: none; }
+            .turntable-stage { height: 55vh; }
         }
     </style>
 </head>
@@ -437,8 +495,39 @@
         <button class="contact-btn">Contact Us</button>
     </header>
 
-    <div class="hero-center">
-        <canvas id="three-canvas"></canvas>
+    <!-- Background Far Ingredients (with slight DOF blur) -->
+    <div class="ingredients-bg" id="ingredients-bg">
+        <img class="ingredient" data-slot="bg0" src="ing-ice.png" alt="Shaved ice flake" style="top: 16%; left: 37%; width: 58px;">
+        <img class="ingredient" data-slot="bg1" src="ing-bean.png" alt="Red bean" style="top: 56%; left: 58%; width: 52px;">
+        <img class="ingredient" data-slot="bg2" src="ing-ube.png" alt="Ube chunk" style="top: 79%; left: 34%; width: 64px;">
+        <img class="ingredient" data-slot="bg3" src="ing-pinipig.png" alt="Pinipig" style="top: 24%; left: 66%; width: 56px;">
+    </div>
+
+    <!-- Center Real Photo Turntable -->
+    <div class="hero-center" id="hero-center">
+        <div class="rim-light-halo"></div>
+        <div class="turntable-stage" id="turntable-stage">
+            <img class="turntable-frame" src="frames/halo/frame_00.webp" alt="AMRA Halo Halo center">
+            <img class="turntable-frame" src="frames/halo/frame_01.webp" alt="AMRA Halo Halo view 1">
+            <img class="turntable-frame" src="frames/halo/frame_02.webp" alt="AMRA Halo Halo view 2">
+            <img class="turntable-frame" src="frames/halo/frame_03.webp" alt="AMRA Halo Halo view 3">
+            <img class="turntable-frame" src="frames/halo/frame_04.webp" alt="AMRA Halo Halo view 4">
+            <img class="turntable-frame" src="frames/halo/frame_05.webp" alt="AMRA Halo Halo view 5">
+            <img class="turntable-frame" src="frames/halo/frame_06.webp" alt="AMRA Halo Halo view 6">
+            <img class="turntable-frame" src="frames/halo/frame_07.webp" alt="AMRA Halo Halo view 7">
+            <img class="mais-cup" id="mais-cup" src="mais-con-yelo-cutout.png" alt="AMRA Mais Con Yelo">
+        </div>
+        <div class="contact-shadow" id="contact-shadow"></div>
+    </div>
+
+    <!-- Foreground Sharp Real Ingredients -->
+    <div class="ingredients-fg" id="ingredients-fg">
+        <img class="ingredient" data-slot="fg0" src="ing-ube.png" alt="Ube halaya" style="top: 22%; left: 28%; width: 88px;">
+        <img class="ingredient" data-slot="fg1" src="ing-flan.png" alt="Leche flan" style="top: 58%; left: 29%; width: 80px;">
+        <img class="ingredient" data-slot="fg2" src="ing-pinipig.png" alt="Pinipig" style="top: 27%; left: 62%; width: 86px;">
+        <img class="ingredient" data-slot="fg3" src="ing-ice.png" alt="Shaved ice flake" style="top: 11%; left: 38%; width: 62px;">
+        <img class="ingredient" data-slot="fg4" src="ing-bean.png" alt="Red bean" style="top: 74%; left: 22%; width: 62px;">
+        <img class="ingredient" data-slot="fg5" src="ing-flan.png" alt="Leche flan" style="top: 47%; left: 72%; width: 76px;">
     </div>
 
     <main class="hero">
@@ -459,16 +548,16 @@
                         <span class="plus-icon">+</span>
                     </button>
                 </div>
-                <div class="award-badge">
-                    <div class="award-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 15L15 18L19 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <div class="now-open-badge">
+                    <div class="now-open-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="9" stroke="#fbcfe8" stroke-width="2" />
+                            <path d="M12 7V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </div>
-                    <div class="award-text">
-                        <span class="award-title">DESSERT AWARDS</span>
-                        <span class="award-subtitle">SIGNATURE HALO-HALO 2025</span>
+                    <div class="now-open-text">
+                        <span class="now-open-title">NOW OPEN</span>
+                        <span class="now-open-subtitle">AMRA HALO-HALO &amp; MAIS CON YELO</span>
                     </div>
                 </div>
             </div>
@@ -477,17 +566,17 @@
                 <div class="product-carousel">
                     <div class="carousel-cards">
                         <div class="card active" data-flavor="halo">
-                            <img src="halo-halo.jpg" alt="AMRA Halo Halo">
+                            <img src="halo_00.jpeg" alt="AMRA Halo Halo">
                             <div class="card-info">
-                                <span>Halo Halo</span>
-                                <span>&#8369;149</span>
+                                <span>Halo-Halo</span>
+                                <span>&#8369;168</span>
                             </div>
                         </div>
                         <div class="card" data-flavor="mais">
                             <img src="mais-con-yelo.jpg" alt="AMRA Mais Con Yelo">
                             <div class="card-info">
-                                <span>Mais Con Yelo</span>
-                                <span>&#8369;129</span>
+                                <span>Mais con Yelo</span>
+                                <span>&#8369;168</span>
                             </div>
                         </div>
                     </div>
@@ -505,434 +594,88 @@
     </main>
 
     <script>
-        // ==========================================
-        // 1. THREE.JS 3D SCENE SETUP
-        // ==========================================
-        const canvas = document.getElementById('three-canvas');
-        const scene = new THREE.Scene();
-
-        const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
-        camera.position.set(0, 0.15, 9.2);
-
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.outputEncoding = THREE.sRGBEncoding;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.15;
-
-        // Studio Lighting for glossy cup & toppings
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
-        scene.add(ambientLight);
-
-        const keyLight = new THREE.DirectionalLight(0xfff8f0, 1.35);
-        keyLight.position.set(4, 6, 6);
-        scene.add(keyLight);
-
-        const rimLight = new THREE.DirectionalLight(0xfbcfe8, 0.9);
-        rimLight.position.set(-5, 3, -4);
-        scene.add(rimLight);
-
-        const bottomFill = new THREE.DirectionalLight(0xc4b5fd, 0.45);
-        bottomFill.position.set(0, -5, 3);
-        scene.add(bottomFill);
-
-        // ==========================================
-        // 2. PROCEDURAL TEXTURES (AMRA LOGO + ICE)
-        // ==========================================
-        function createAmraLabelTexture() {
-            const c = document.createElement('canvas');
-            c.width = 1024;
-            c.height = 512;
-            const ctx = c.getContext('2d');
-            ctx.clearRect(0, 0, c.width, c.height);
-
-            const cx = c.width / 2;
-            const cy = c.height / 2;
-
-            // Gold gradient
-            const grad = ctx.createLinearGradient(cx - 180, cy - 180, cx + 180, cy + 180);
-            grad.addColorStop(0, '#f6e27a');
-            grad.addColorStop(0.5, '#d4af37');
-            grad.addColorStop(1, '#f3d27a');
-
-            // Double brush-stroke ring
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = 6;
-            ctx.beginPath();
-            ctx.arc(cx, cy, 138, 0.15, Math.PI * 2 - 0.1);
-            ctx.stroke();
-
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.arc(cx + 4, cy - 3, 146, 0.6, Math.PI * 2 + 0.35);
-            ctx.stroke();
-
-            // AMRA title
-            ctx.fillStyle = grad;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.font = '600 68px Georgia, serif';
-            ctx.fillText('AMRA', cx, cy - 12);
-
-            // HALO HALO subtitle
-            ctx.font = '500 24px "Manrope", sans-serif';
-            ctx.fillText('HALO HALO', cx, cy + 44);
-
-            // Little flourish
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(cx - 45, cy + 72);
-            ctx.quadraticCurveTo(cx, cy + 82, cx + 45, cy + 72);
-            ctx.stroke();
-
-            const tex = new THREE.CanvasTexture(c);
-            tex.encoding = THREE.sRGBEncoding;
-            return tex;
-        }
-
-        function createShavedIceTexture(colors) {
-            const c = document.createElement('canvas');
-            c.width = 512;
-            c.height = 512;
-            const ctx = c.getContext('2d');
-
-            const grad = ctx.createLinearGradient(0, 0, 0, 512);
-            colors.forEach(([stop, col]) => grad.addColorStop(stop, col));
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 512, 512);
-
-            // Crystalline shaved-ice speckles
-            for (let i = 0; i < 4500; i++) {
-                const x = Math.random() * 512;
-                const y = Math.random() * 512;
-                const r = Math.random() * 2.5 + 0.5;
-                ctx.fillStyle = Math.random() > 0.4
-                    ? `rgba(255,255,255,${Math.random() * 0.22})`
-                    : `rgba(0,0,0,${Math.random() * 0.08})`;
-                ctx.beginPath();
-                ctx.arc(x, y, r, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            const tex = new THREE.CanvasTexture(c);
-            tex.encoding = THREE.sRGBEncoding;
-            return tex;
-        }
-
-        const amraLabelTex = createAmraLabelTexture();
-
-        const haloBodyTex = createShavedIceTexture([
-            [0.0, '#faf6ee'],   // Creamy milk top
-            [0.24, '#f3ede0'],
-            [0.32, '#6d28d9'],  // Rich Ube layer
-            [0.58, '#5b21b6'],
-            [0.78, '#4c1d95'],
-            [0.83, '#fef3c7'],  // Sweet macapuno / milk band
-            [0.92, '#d97706'],  // Caramel / fruits / jellies
-            [1.0, '#991b1b']    // Red beans / gulaman base
-        ]);
-
-        const maisBodyTex = createShavedIceTexture([
-            [0.0, '#fffdf7'],   // Snow white shaved ice & milk
-            [0.35, '#fef9eb'],
-            [0.55, '#fde68a'],  // Condensed milk & corn swirl
-            [0.75, '#f59e0b'],  // Golden sweet corn layer
-            [0.92, '#b45309'],  // Caramelized syrup & sago
-            [1.0, '#92400e']
-        ]);
-
-        // ==========================================
-        // 3. BUILD 3D DOMED DESSERT CUP
-        // ==========================================
-        const cupPivot = new THREE.Group();
-        cupPivot.rotation.z = -0.18; // Signature angled hero tilt
-        scene.add(cupPivot);
-
-        const cupGroup = new THREE.Group();
-        cupPivot.add(cupGroup);
-
-        // Outer clear plastic cup
-        const cupGeo = new THREE.CylinderGeometry(1.04, 0.72, 2.75, 48, 1, true);
-        const clearPlasticMat = new THREE.MeshPhysicalMaterial({
-            color: 0xffffff,
-            transparent: true,
-            opacity: 0.24,
-            roughness: 0.08,
-            metalness: 0.05,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.06,
-            side: THREE.DoubleSide,
-            depthWrite: false
-        });
-        const cupMesh = new THREE.Mesh(cupGeo, clearPlasticMat);
-        cupGroup.add(cupMesh);
-
-        // Cup bottom disc
-        const cupBaseMesh = new THREE.Mesh(
-            new THREE.CircleGeometry(0.72, 48),
-            clearPlasticMat
-        );
-        cupBaseMesh.rotation.x = Math.PI / 2;
-        cupBaseMesh.position.y = -1.375;
-        cupGroup.add(cupBaseMesh);
-
-        // Cup lip rim
-        const rimMesh = new THREE.Mesh(
-            new THREE.TorusGeometry(1.05, 0.042, 16, 48),
-            new THREE.MeshPhysicalMaterial({
-                color: 0xffffff,
-                transparent: true,
-                opacity: 0.55,
-                roughness: 0.1,
-                clearcoat: 1.0
-            })
-        );
-        rimMesh.rotation.x = Math.PI / 2;
-        rimMesh.position.y = 1.375;
-        cupGroup.add(rimMesh);
-
-        // Clear dome lid
-        const domeGeo = new THREE.SphereGeometry(1.04, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.48);
-        const domeMesh = new THREE.Mesh(domeGeo, clearPlasticMat);
-        domeMesh.position.y = 1.375;
-        cupGroup.add(domeMesh);
-
-        // Top straw-hole ring on dome
-        const domeHoleRim = new THREE.Mesh(
-            new THREE.TorusGeometry(0.22, 0.02, 12, 32),
-            clearPlasticMat
-        );
-        domeHoleRim.rotation.x = Math.PI / 2;
-        domeHoleRim.position.y = 2.38;
-        cupGroup.add(domeHoleRim);
-
-        // Curved AMRA Gold Label on front of cup
-        const labelGeo = new THREE.CylinderGeometry(0.95, 0.80, 1.35, 36, 1, true, -Math.PI * 0.38, Math.PI * 0.76);
-        const labelMat = new THREE.MeshBasicMaterial({
-            map: amraLabelTex,
-            transparent: true,
-            depthWrite: false,
-            side: THREE.DoubleSide
-        });
-        const labelMesh = new THREE.Mesh(labelGeo, labelMat);
-        labelMesh.position.y = -0.1;
-        cupGroup.add(labelMesh);
-
-        // Inner dessert filling (layered shaved ice)
-        const fillGeo = new THREE.CylinderGeometry(0.99, 0.69, 2.66, 48);
-        const fillMat = new THREE.MeshStandardMaterial({
-            map: haloBodyTex,
-            roughness: 0.65,
-            metalness: 0.05
-        });
-        const fillMesh = new THREE.Mesh(fillGeo, fillMat);
-        fillMesh.position.y = -0.02;
-        cupGroup.add(fillMesh);
-
-        // Top mound under the dome
-        const moundGeo = new THREE.SphereGeometry(0.96, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5);
-        moundGeo.scale(1, 0.45, 1);
-        const moundMat = new THREE.MeshStandardMaterial({
-            color: 0xfbf7ee,
-            roughness: 0.7
-        });
-        const moundMesh = new THREE.Mesh(moundGeo, moundMat);
-        moundMesh.position.y = 1.28;
-        cupGroup.add(moundMesh);
-
-        // Toppings inside the dome (swapped per flavor)
-        const domeToppingsGroup = new THREE.Group();
-        domeToppingsGroup.position.y = 1.55;
-        cupGroup.add(domeToppingsGroup);
-
-        function populateDomeToppings(flavor) {
-            while (domeToppingsGroup.children.length > 0) {
-                domeToppingsGroup.remove(domeToppingsGroup.children[0]);
-            }
-
-            if (flavor === 'halo') {
-                // Pinipig crisps, leche flan cubes, sago pearls
-                const colors = [0xf59e0b, 0xfef3c7, 0xd97706, 0x7c3aed, 0xfde68a];
-                for (let i = 0; i < 28; i++) {
-                    const isCube = i % 3 === 0;
-                    const geo = isCube
-                        ? new THREE.BoxGeometry(0.16, 0.14, 0.16)
-                        : new THREE.SphereGeometry(0.075, 12, 12);
-                    const mat = new THREE.MeshStandardMaterial({
-                        color: colors[i % colors.length],
-                        roughness: 0.35
-                    });
-                    const m = new THREE.Mesh(geo, mat);
-                    const angle = Math.random() * Math.PI * 2;
-                    const radius = Math.random() * 0.48;
-                    m.position.set(
-                        Math.cos(angle) * radius,
-                        Math.random() * 0.35,
-                        Math.sin(angle) * radius
-                    );
-                    m.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
-                    domeToppingsGroup.add(m);
-                }
-            } else {
-                // Sweet golden corn kernels + white sago pearls
-                for (let i = 0; i < 32; i++) {
-                    const isCorn = i % 2 === 0;
-                    const geo = isCorn
-                        ? new THREE.SphereGeometry(0.085, 12, 12)
-                        : new THREE.SphereGeometry(0.06, 10, 10);
-                    if (isCorn) geo.scale(1.15, 0.85, 1);
-                    const mat = new THREE.MeshStandardMaterial({
-                        color: isCorn ? 0xfbbf24 : 0xfffbeb,
-                        roughness: isCorn ? 0.3 : 0.2
-                    });
-                    const m = new THREE.Mesh(geo, mat);
-                    const angle = Math.random() * Math.PI * 2;
-                    const radius = Math.random() * 0.48;
-                    m.position.set(
-                        Math.cos(angle) * radius,
-                        Math.random() * 0.34,
-                        Math.sin(angle) * radius
-                    );
-                    domeToppingsGroup.add(m);
-                }
-            }
-        }
-        populateDomeToppings('halo');
-
-        // ==========================================
-        // 4. FLOATING 3D TOPPINGS (PARALLAX + REPULSION)
-        // ==========================================
-        const floatingFG = new THREE.Group();
-        const floatingBG = new THREE.Group();
-        scene.add(floatingBG);
-        scene.add(floatingFG);
-
-        const floatingItems = [];
-
-        function createFloatingToppingMesh(flavor, index) {
-            const group = new THREE.Group();
-            let geo, mat;
-
-            if (flavor === 'halo') {
-                const kind = index % 4;
-                if (kind === 0) {
-                    // Ube halaya cube
-                    geo = new THREE.BoxGeometry(0.32, 0.32, 0.32);
-                    mat = new THREE.MeshStandardMaterial({ color: 0x8b5cf6, roughness: 0.4 });
-                } else if (kind === 1) {
-                    // Translucent Nata de Coco / Jelly cube
-                    geo = new THREE.BoxGeometry(0.26, 0.26, 0.26);
-                    mat = new THREE.MeshPhysicalMaterial({
-                        color: index % 2 === 0 ? 0x34d399 : 0xfb7185,
-                        transparent: true,
-                        opacity: 0.85,
-                        roughness: 0.15,
-                        clearcoat: 1.0
-                    });
-                } else if (kind === 2) {
-                    // Sago pearl
-                    geo = new THREE.SphereGeometry(0.16, 18, 18);
-                    mat = new THREE.MeshPhysicalMaterial({
-                        color: 0xfef3c7,
-                        roughness: 0.2,
-                        clearcoat: 0.9
-                    });
-                } else {
-                    // Shaved Ice Crystal
-                    geo = new THREE.OctahedronGeometry(0.24, 0);
-                    mat = new THREE.MeshPhysicalMaterial({
-                        color: 0xe0f2fe,
-                        transparent: true,
-                        opacity: 0.72,
-                        roughness: 0.08,
-                        clearcoat: 1.0
-                    });
-                }
-            } else {
-                const kind = index % 3;
-                if (kind === 0) {
-                    // Golden Sweet Corn Kernel
-                    geo = new THREE.SphereGeometry(0.22, 16, 16);
-                    geo.scale(1.2, 0.85, 1.0);
-                    mat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.28 });
-                } else if (kind === 1) {
-                    // Creamy Sago Pearl
-                    geo = new THREE.SphereGeometry(0.16, 16, 16);
-                    mat = new THREE.MeshPhysicalMaterial({ color: 0xfffbeb, roughness: 0.2, clearcoat: 0.8 });
-                } else {
-                    // Shaved Ice Crystal
-                    geo = new THREE.OctahedronGeometry(0.24, 0);
-                    mat = new THREE.MeshPhysicalMaterial({
-                        color: 0xfef3c7,
-                        transparent: true,
-                        opacity: 0.75,
-                        roughness: 0.1,
-                        clearcoat: 1.0
-                    });
-                }
-            }
-
-            const mesh = new THREE.Mesh(geo, mat);
-            group.add(mesh);
-            return group;
-        }
-
-        const initialPositions = [
-            // Foreground (closer, larger)
-            { x: -2.2, y: 1.2, z: 1.6, fg: true, scale: 1.25 },
-            { x: -1.4, y: -0.9, z: 1.8, fg: true, scale: 0.85 },
-            { x: 1.9, y: 1.0, z: 1.5, fg: true, scale: 1.3 },
-            { x: 0.6, y: 1.9, z: 1.4, fg: true, scale: 0.95 },
-            { x: -2.6, y: -1.5, z: 1.2, fg: true, scale: 1.05 },
-            { x: 2.5, y: -0.4, z: 1.6, fg: true, scale: 1.15 },
-            // Background (further, smaller)
-            { x: -1.3, y: 1.8, z: -1.5, fg: false, scale: 0.75 },
-            { x: 1.4, y: -0.2, z: -1.8, fg: false, scale: 0.7 },
-            { x: -1.6, y: -1.7, z: -1.4, fg: false, scale: 0.8 },
-            { x: 2.1, y: 1.7, z: -1.6, fg: false, scale: 0.72 }
-        ];
-
-        function buildFloatingToppings(flavor) {
-            while (floatingFG.children.length > 0) floatingFG.remove(floatingFG.children[0]);
-            while (floatingBG.children.length > 0) floatingBG.remove(floatingBG.children[0]);
-            floatingItems.length = 0;
-
-            initialPositions.forEach((cfg, i) => {
-                const item = createFloatingToppingMesh(flavor, i);
-                item.position.set(cfg.x, cfg.y, cfg.z);
-                item.scale.setScalar(cfg.scale);
-                item.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
-
-                if (cfg.fg) floatingFG.add(item);
-                else floatingBG.add(item);
-
-                floatingItems.push({
-                    mesh: item,
-                    baseX: cfg.x,
-                    baseY: cfg.y,
-                    baseZ: cfg.z,
-                    baseScale: cfg.scale,
-                    rx: 0,
-                    ry: 0,
-                    angle: Math.random() * Math.PI * 2,
-                    dur: [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10, 7.5][i % 10]
-                });
-            });
-        }
-        buildFloatingToppings('halo');
-
-        // ==========================================
-        // 5. FLAVOR SWITCH CHOREOGRAPHY
-        // ==========================================
+        const heroCenter = document.getElementById('hero-center');
+        const turntableStage = document.getElementById('turntable-stage');
+        const frameEls = Array.from(document.querySelectorAll('.turntable-frame'));
+        const maisCupEl = document.getElementById('mais-cup');
+        const contactShadow = document.getElementById('contact-shadow');
+        const ingredientsFG = document.getElementById('ingredients-fg');
+        const ingredientsBG = document.getElementById('ingredients-bg');
+        const allIngredients = document.querySelectorAll('.ingredient');
         const cards = document.querySelectorAll('.card');
         const heroMainTitle = document.getElementById('hero-main-title');
         const heroDesc = document.getElementById('hero-desc');
-        const awardSubtitle = document.querySelector('.award-subtitle');
+
+        const TOTAL_FRAMES = 8;
+
+        // Preload all 7 turntable frames + Mais Con Yelo + ingredient sprites before revealing cup
+        const preloadUrls = [
+            ...frameEls.map(el => el.getAttribute('src')),
+            'mais-con-yelo-cutout.png',
+            'ing-ube.png', 'ing-flan.png', 'ing-bean.png', 'ing-pinipig.png', 'ing-ice.png', 'ing-corn.png'
+        ];
+
+        Promise.all(
+            preloadUrls.map(url => new Promise(resolve => {
+                const img = new Image();
+                img.onload = () => (img.decode ? img.decode().catch(() => {}).then(resolve) : resolve());
+                img.onerror = resolve;
+                img.src = url;
+            }))
+        ).then(() => {
+            heroCenter.classList.add('ready');
+        });
+
+        // Ingredient sets per flavor
+        const flavorIngredients = {
+            halo: {
+                bg0: 'ing-ice.png', bg1: 'ing-bean.png', bg2: 'ing-ube.png', bg3: 'ing-pinipig.png',
+                fg0: 'ing-ube.png', fg1: 'ing-flan.png', fg2: 'ing-pinipig.png', fg3: 'ing-ice.png', fg4: 'ing-bean.png', fg5: 'ing-flan.png'
+            },
+            mais: {
+                bg0: 'ing-ice.png', bg1: 'ing-corn.png', bg2: 'ing-pinipig.png', bg3: 'ing-ice.png',
+                fg0: 'ing-corn.png', fg1: 'ing-flan.png', fg2: 'ing-corn.png', fg3: 'ing-ice.png', fg4: 'ing-pinipig.png', fg5: 'ing-corn.png'
+            }
+        };
 
         let currentFlavor = 'halo';
+        let activeVisualFlavor = 'halo';
         let isSwitching = false;
-        let switchSpin = 0;
+        let spinOffset = 0;
+
+        // Allow ?frame=1..7 query param to lock turntable to a specific frame for verification
+        const urlParams = new URLSearchParams(window.location.search);
+        const lockedFrameParam = parseInt(urlParams.get('frame'), 10);
+        const lockedFrame = (!isNaN(lockedFrameParam) && lockedFrameParam >= 1 && lockedFrameParam <= 7)
+            ? lockedFrameParam - 1
+            : null;
+
+        function renderTurntableFrame(pos) {
+            if (activeVisualFlavor !== 'halo') {
+                for (let i = 0; i < TOTAL_FRAMES; i++) {
+                    frameEls[i].style.opacity = '0';
+                }
+                return;
+            }
+            const wrapped = ((pos % TOTAL_FRAMES) + TOTAL_FRAMES) % TOTAL_FRAMES;
+            const idxA = Math.floor(wrapped);
+            const idxB = (idxA + 1) % TOTAL_FRAMES;
+            const frac = wrapped - idxA;
+
+            // Keep base frame idxA solid at opacity 1 and blend idxB on top (0..frac)
+            for (let i = 0; i < TOTAL_FRAMES; i++) {
+                if (i === idxA) {
+                    frameEls[i].style.zIndex = '1';
+                    frameEls[i].style.opacity = '1';
+                } else if (i === idxB && frac > 0.001) {
+                    frameEls[i].style.zIndex = '2';
+                    frameEls[i].style.opacity = frac.toFixed(4);
+                } else {
+                    frameEls[i].style.zIndex = '0';
+                    frameEls[i].style.opacity = '0';
+                }
+            }
+        }
 
         cards.forEach(card => {
             card.addEventListener('click', () => {
@@ -943,13 +686,11 @@
         });
 
         document.getElementById('prev-flavor').addEventListener('click', () => {
-            if (isSwitching) return;
-            selectFlavor(currentFlavor === 'halo' ? 'mais' : 'halo');
+            if (!isSwitching) selectFlavor(currentFlavor === 'halo' ? 'mais' : 'halo');
         });
 
         document.getElementById('next-flavor').addEventListener('click', () => {
-            if (isSwitching) return;
-            selectFlavor(currentFlavor === 'halo' ? 'mais' : 'halo');
+            if (!isSwitching) selectFlavor(currentFlavor === 'halo' ? 'mais' : 'halo');
         });
 
         function selectFlavor(flavor) {
@@ -961,227 +702,236 @@
         function switchFlavor(flavor) {
             if (isSwitching) return;
             isSwitching = true;
-
             const body = document.body;
 
-            // 1. Background Morph
             const targetColors = flavor === 'mais'
                 ? { inner: '#d97706', mid: '#78350f', outer: '#1a0b02' }
-                : { inner: '#7c3aed', mid: '#4c1d95', outer: '#140529' };
+                : { inner: '#6d28d9', mid: '#3b0764', outer: '#110321' };
 
             gsap.to(body, {
                 '--bg-inner': targetColors.inner,
                 '--bg-mid': targetColors.mid,
                 '--bg-outer': targetColors.outer,
-                duration: 1.5,
+                duration: 1.4,
                 ease: 'power2.inOut'
             });
 
-            // Update copy subtly
             if (flavor === 'mais') {
                 heroMainTitle.innerHTML = '<span class="outline">Mais</span><br>Con Yelo';
                 heroDesc.innerHTML = 'Golden sweet corn kernels, velvety shaved ice, <br>rich condensed milk &amp; chewy sago pearls — <br>pure sunshine in a cup.';
-                awardSubtitle.textContent = 'SUMMER FAVORITE 2025';
             } else {
                 heroMainTitle.innerHTML = '<span class="outline">Halo</span><br>Halo';
                 heroDesc.innerHTML = 'Layers of finely shaved ice, velvety ube halaya, <br>creamy milk &amp; handpicked tropical toppings — <br>crafted fresh in every domed cup.';
-                awardSubtitle.textContent = 'SIGNATURE HALO-HALO 2025';
             }
 
-            // 2. 3D Cup 720-degree Spin + Motion Blur + Texture Swap at Peak
-            const spinObj = { val: 0, blur: 0 };
-            gsap.to(spinObj, {
-                val: Math.PI * 2,
-                blur: 14,
-                duration: 0.6,
-                ease: 'power2.in',
+            // Spin through Halo frames twice (14 frames) with power3.out + blur peak, swap at midpoint
+            const spinState = { progress: 0 };
+            let swapped = false;
+
+            gsap.to(spinState, {
+                progress: 1,
+                duration: 1.5,
+                ease: 'power3.out',
                 onUpdate: () => {
-                    switchSpin = spinObj.val;
-                    canvas.style.filter = `blur(${spinObj.blur}px)`;
+                    const p = spinState.progress;
+                    spinOffset = p * (TOTAL_FRAMES * 2); // 2 full revolutions
+
+                    // Blur peaks at midpoint (p = 0.5)
+                    const blurPx = Math.sin(p * Math.PI) * 12;
+                    turntableStage.style.filter = `blur(${blurPx.toFixed(1)}px)`;
+
+                    if (!swapped && p >= 0.5) {
+                        swapped = true;
+                        activeVisualFlavor = flavor;
+                        if (flavor === 'mais') {
+                            body.classList.add('corn-theme');
+                            maisCupEl.style.opacity = '1';
+                            frameEls.forEach(el => { el.style.opacity = '0'; el.style.zIndex = '0'; });
+                        } else {
+                            body.classList.remove('corn-theme');
+                            maisCupEl.style.opacity = '0';
+                        }
+                    }
                 },
                 onComplete: () => {
-                    if (flavor === 'mais') {
-                        body.classList.add('corn-theme');
-                        fillMat.map = maisBodyTex;
-                    } else {
-                        body.classList.remove('corn-theme');
-                        fillMat.map = haloBodyTex;
-                    }
-                    fillMat.needsUpdate = true;
-                    populateDomeToppings(flavor);
-
-                    gsap.to(spinObj, {
-                        val: Math.PI * 4,
-                        blur: 0,
-                        duration: 1.5,
-                        ease: 'back.out(0.7)',
-                        onUpdate: () => {
-                            switchSpin = spinObj.val;
-                            canvas.style.filter = `blur(${spinObj.blur}px)`;
-                        },
-                        onComplete: () => {
-                            switchSpin = 0;
-                            canvas.style.filter = 'none';
-                        }
-                    });
+                    spinOffset = 0;
+                    turntableStage.style.filter = 'none';
                 }
             });
 
-            // 3. Floating Toppings Implode -> Swap -> Explode
+            // Floating ingredients implode -> swap -> explode
             let completed = 0;
-            const total = floatingItems.length;
+            allIngredients.forEach((ing) => {
+                const bW = ing.offsetWidth / 2;
+                const bH = ing.offsetHeight / 2;
+                const centerX = (window.innerWidth / 2 - ing.offsetLeft - bW);
+                const centerY = (window.innerHeight / 2 - ing.offsetTop - bH);
 
-            floatingItems.forEach((item, i) => {
+                const startAngle = parseFloat(ing.dataset.angle) || 0;
+                const currentBaseX = parseFloat(ing.dataset.baseX) || 0;
+                const currentBaseY = parseFloat(ing.dataset.baseY) || 0;
+                const nextBaseX = (Math.random() - 0.5) * 150;
+                const nextBaseY = (Math.random() - 0.5) * 150;
+
+                gsap.set(ing, { rotation: startAngle, x: currentBaseX, y: currentBaseY });
+
                 const tl = gsap.timeline();
-                tl.to(item.mesh.position, {
-                    x: 0,
-                    y: 0,
-                    z: 0,
-                    duration: 0.5,
-                    ease: 'power2.in'
-                }, 0)
-                .to(item.mesh.scale, {
-                    x: 0.05,
-                    y: 0.05,
-                    z: 0.05,
-                    duration: 0.5,
+                tl.to(ing, {
+                    x: centerX,
+                    y: centerY,
+                    rotation: startAngle + 45,
+                    scale: 0.1,
+                    opacity: 0,
+                    duration: 0.45,
                     ease: 'power2.in',
                     onComplete: () => {
-                        if (i === 0) {
-                            // Swap all 3D topping geometries for the new flavor
-                            floatingItems.forEach((it, idx) => {
-                                const newGroup = createFloatingToppingMesh(flavor, idx);
-                                while (it.mesh.children.length > 0) it.mesh.remove(it.mesh.children[0]);
-                                it.mesh.add(newGroup.children[0]);
-                            });
-                        }
+                        const slot = ing.dataset.slot;
+                        ing.src = flavorIngredients[flavor][slot];
                     }
-                }, 0)
-                .to({}, { duration: 0.25 })
-                .add(() => {
-                    const nextX = initialPositions[i].x + (Math.random() - 0.5) * 0.9;
-                    const nextY = initialPositions[i].y + (Math.random() - 0.5) * 0.9;
-                    item.baseX = nextX;
-                    item.baseY = nextY;
-                    item.rx = 0;
-                    item.ry = 0;
+                })
+                .to(ing, { duration: 0.25 })
+                .to(ing, {
+                    x: nextBaseX,
+                    y: nextBaseY,
+                    rotation: startAngle + 90,
+                    scale: 1,
+                    opacity: ing.parentElement.classList.contains('ingredients-bg') ? 0.76 : 1,
+                    duration: 0.9,
+                    ease: 'back.out(1.5)',
+                    onComplete: () => {
+                        ing.dataset.angle = startAngle + 90;
+                        ing.dataset.baseX = nextBaseX;
+                        ing.dataset.baseY = nextBaseY;
+                        ing.dataset.rx = 0;
+                        ing.dataset.ry = 0;
 
-                    gsap.to(item.mesh.position, {
-                        x: nextX,
-                        y: nextY,
-                        z: item.baseZ,
-                        duration: 0.9,
-                        ease: 'back.out(1.5)'
-                    });
-
-                    gsap.to(item.mesh.scale, {
-                        x: item.baseScale,
-                        y: item.baseScale,
-                        z: item.baseScale,
-                        duration: 0.9,
-                        ease: 'back.out(1.5)',
-                        onComplete: () => {
-                            completed++;
-                            if (completed === total) isSwitching = false;
-                        }
-                    });
+                        completed++;
+                        if (completed === allIngredients.length) isSwitching = false;
+                    }
                 });
             });
         }
 
-        // ==========================================
-        // 6. MOUSE PARALLAX, TILT & FORCE-FIELD REPULSION
-        // ==========================================
+        // Track ingredient states
+        allIngredients.forEach(ing => {
+            ing.dataset.rx = 0;
+            ing.dataset.ry = 0;
+            ing.dataset.angle = Math.random() * 360;
+            ing.dataset.baseX = 0;
+            ing.dataset.baseY = 0;
+        });
+
         let mouse = { x: 0, y: 0, px: window.innerWidth / 2, py: window.innerHeight / 2 };
         let currentMouse = { x: 0, y: 0 };
+        let lastMouseMoveTime = 0;
+        let currentFramePos = 0;
 
         window.addEventListener('mousemove', (e) => {
             mouse.x = (e.clientX / window.innerWidth) - 0.5;
             mouse.y = (e.clientY / window.innerHeight) - 0.5;
             mouse.px = e.clientX;
             mouse.py = e.clientY;
+            lastMouseMoveTime = Date.now();
         });
-
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-
-        const projVec = new THREE.Vector3();
 
         function animate() {
-            const time = Date.now() * 0.001;
+            const now = Date.now();
+            const time = now * 0.001;
 
-            currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
-            currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
+            currentMouse.x += (mouse.x - currentMouse.x) * 0.045;
+            currentMouse.y += (mouse.y - currentMouse.y) * 0.045;
 
-            // Real-time 3D Cup Cursor Tilt + Float + Switch Spin
-            cupGroup.rotation.y = currentMouse.x * 0.85 + switchSpin;
-            cupGroup.rotation.x = currentMouse.y * 0.35;
-            cupPivot.position.y = Math.sin(time * 1.3) * 0.14;
+            const isIdle = (now - lastMouseMoveTime) > 1400 || lastMouseMoveTime === 0;
 
-            // Parallax layers
-            floatingFG.position.set(currentMouse.x * 0.65, -currentMouse.y * 0.65, 0);
-            floatingBG.position.set(-currentMouse.x * 0.35, currentMouse.y * 0.35, 0);
+            if (lockedFrame !== null) {
+                renderTurntableFrame(lockedFrame);
+                turntableStage.style.transform = 'none';
+            } else {
+                // Gentle vertical float + contact shadow breathing
+                const floatY = Math.sin(time * 1.35) * 8;
+                const shadowScale = 1 - floatY / 150;
+                contactShadow.style.transform = `scale(${shadowScale.toFixed(3)})`;
 
-            // Pointer repulsion + float on each 3D topping
+                if (activeVisualFlavor === 'halo') {
+                    // Center on frame_00 and turn smoothly left and right with cursor X
+                    const targetPos = isIdle
+                        ? Math.sin(time * 0.5) * 0.25
+                        : currentMouse.x * 2.5;
+                    currentFramePos += (targetPos - currentFramePos) * 0.04;
+                    renderTurntableFrame(currentFramePos + spinOffset);
+                    const microTilt = (currentMouse.x * 6).toFixed(2);
+                    turntableStage.style.transform = `translateY(${floatY.toFixed(2)}px) rotate(${microTilt}deg)`;
+                } else {
+                    // Mais Con Yelo: keep all Halo-Halo frames hidden and apply gentle cursor tilt (no rotateY)
+                    renderTurntableFrame(0);
+                    const tiltDeg = Math.max(-8, Math.min(8, currentMouse.x * 14));
+                    turntableStage.style.transform = `translateY(${floatY.toFixed(2)}px) rotate(${tiltDeg.toFixed(2)}deg)`;
+                }
+            }
+
+            // Parallax containers
+            ingredientsFG.style.transform = `translate(${currentMouse.x * 60}px, ${currentMouse.y * 60}px)`;
+            ingredientsBG.style.transform = `translate(${currentMouse.x * -30}px, ${currentMouse.y * -30}px)`;
+
+            // Pointer repulsion on floating ingredient PNGs
             if (!isSwitching) {
-                floatingItems.forEach((item, i) => {
-                    // Project world position to screen pixels
-                    projVec.copy(item.mesh.position);
-                    item.mesh.parent.localToWorld(projVec);
-                    projVec.project(camera);
+                allIngredients.forEach((ing, i) => {
+                    const rect = ing.getBoundingClientRect();
+                    const ix = rect.left + rect.width / 2;
+                    const iy = rect.top + rect.height / 2;
 
-                    const screenX = (projVec.x * 0.5 + 0.5) * window.innerWidth;
-                    const screenY = (-projVec.y * 0.5 + 0.5) * window.innerHeight;
-
-                    const diffX = mouse.px - screenX;
-                    const diffY = mouse.py - screenY;
+                    const diffX = mouse.px - ix;
+                    const diffY = mouse.py - iy;
                     const distance = Math.sqrt(diffX * diffX + diffY * diffY);
 
                     let targetRx = 0, targetRy = 0, speedMult = 1;
                     if (distance < 400 && distance > 0.001) {
                         const force = (400 - distance) / 400;
-                        targetRx = (diffX / distance) * force * -0.9;
-                        targetRy = (diffY / distance) * force * 0.9; // Invert Y for 3D world space
+                        targetRx = (diffX / distance) * force * -80;
+                        targetRy = (diffY / distance) * force * -80;
                         speedMult = 1 + force * 4;
                     }
 
-                    item.rx += (targetRx - item.rx) * 0.1;
-                    item.ry += (targetRy - item.ry) * 0.1;
-                    item.angle += 0.006 * speedMult;
+                    let rx = parseFloat(ing.dataset.rx) || 0;
+                    let ry = parseFloat(ing.dataset.ry) || 0;
+                    let angle = parseFloat(ing.dataset.angle) || 0;
+                    let baseX = parseFloat(ing.dataset.baseX) || 0;
+                    let baseY = parseFloat(ing.dataset.baseY) || 0;
 
-                    const phase = (time + i * 0.7) * (Math.PI * 2 / item.dur);
-                    const floatY = Math.sin(phase) * 0.16;
+                    rx += (targetRx - rx) * 0.1;
+                    ry += (targetRy - ry) * 0.1;
+                    angle += 0.15 * speedMult;
 
-                    item.mesh.position.x = item.baseX + item.rx;
-                    item.mesh.position.y = item.baseY + item.ry + floatY;
-                    item.mesh.rotation.y = item.angle;
-                    item.mesh.rotation.x = Math.cos(phase) * 0.35;
+                    ing.dataset.rx = rx;
+                    ing.dataset.ry = ry;
+                    ing.dataset.angle = angle;
+
+                    const dur = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10, 7.5][i % 10];
+                    const phase = (time + i * 0.7) * (Math.PI * 2 / dur);
+                    const fY = Math.sin(phase) * 14;
+                    const fAngle = Math.cos(phase) * 6;
+
+                    ing.style.transform = `translate(calc(${rx + baseX}px), calc(${ry + baseY}px + ${fY}px)) rotate(calc(${angle}deg + ${fAngle}deg))`;
                 });
             }
 
-            renderer.render(scene, camera);
             requestAnimationFrame(animate);
         }
 
         animate();
 
-        // ==========================================
-        // 7. RISING BUBBLES GENERATOR
-        // ==========================================
+        // Rising ice mist bubbles
         const bubblesContainer = document.getElementById('bubbles-container');
         function createBubble() {
             if (!bubblesContainer) return;
             const bubble = document.createElement('div');
             bubble.className = 'bubble-orb';
-            const size = (Math.random() * 20 + 10) + 'px';
+            const size = (Math.random() * 18 + 8) + 'px';
             bubble.style.width = size;
             bubble.style.height = size;
             bubble.style.left = Math.random() * 100 + '%';
             bubble.style.bottom = '-50px';
-            bubble.style.opacity = Math.random() * 0.4 + 0.2;
+            bubble.style.opacity = Math.random() * 0.35 + 0.15;
 
             const duration = Math.random() * 6 + 4;
             bubble.style.animation = `floatUpImg ${duration}s linear forwards`;
@@ -1189,7 +939,7 @@
             bubblesContainer.appendChild(bubble);
             setTimeout(() => bubble.remove(), duration * 1000);
         }
-        setInterval(createBubble, 400);
+        setInterval(createBubble, 420);
     </script>
 </body>
 </html>
